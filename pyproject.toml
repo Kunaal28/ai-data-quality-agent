@@ -1,0 +1,9 @@
+[project]
+name = "ai-data-quality-agent"
+version = "0.1.0"
+description = "AI agent that monitors Airflow pipelines, runs dbt data quality tests and uses Claude to explain root causes."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

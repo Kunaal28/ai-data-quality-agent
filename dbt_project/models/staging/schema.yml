@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "One row per order from the source system (lightly cleaned)."
+    columns:
+      - name: order_id
+        description: "Primary key of the order."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "FK to stg_customers."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: amount
+        description: "Order value in INR. Must be > 0."
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["pending", "shipped", "completed", "cancelled", "returned"]
+
+  - name: stg_customers
+    description: "One row per customer."
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        data_tests:
+          - not_null:
+              config:
+                severity: warn

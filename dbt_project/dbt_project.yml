@@ -1,0 +1,34 @@
+name: ecommerce_dq
+version: "1.0.0"
+config-version: 2
+profile: ecommerce_dq
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  ecommerce_dq:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+tests:
+  ecommerce_dq:
+    # Keep failing rows in DuckDB so the agent can show real examples to Claude
+    +store_failures: true
+    +schema: dq_failures
+
+seeds:
+  ecommerce_dq:
+    raw_orders:
+      +column_types:
+        order_id: integer
+        customer_id: integer
+        order_date: date
+        amount: double
+        status: varchar

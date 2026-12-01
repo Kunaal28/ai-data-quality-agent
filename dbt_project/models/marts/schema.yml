@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Order fact table joined to customer attributes."
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: customer_name
+        description: "Null means the order points at a customer that does not exist."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
